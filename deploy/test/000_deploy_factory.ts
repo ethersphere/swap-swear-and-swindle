@@ -1,12 +1,13 @@
 import { verify } from '../../utils/verify';
 import { DeployFunction } from 'hardhat-deploy/types';
+import { networkConfig } from '../../helper-hardhat-config';
 
 const func: DeployFunction = async function ({ deployments, getNamedAccounts, network }) {
   const { deploy, log } = deployments;
   const { deployer } = await getNamedAccounts();
 
-  // This code is just used for Sepolia testnet deployment
-  const waitBlockConfirmations = network.name !== 'testnet' ? 1 : 6;
+  // Get block confirmations for the current network
+  const waitBlockConfirmations = networkConfig[network.name]?.blockConfirmations || 1;
 
   log('----------------------------------------------------');
   const deployArgs: string[] = ['0x543ddb01ba47acb11de34891cd86b675f04840db'];
@@ -20,7 +21,7 @@ const func: DeployFunction = async function ({ deployments, getNamedAccounts, ne
   log(`Factory deployed at address ${factory.address}`);
 
   // Verify the deployment
-  if (network.name === 'testnet' && process.env.TESTNET_ETHERSCAN_KEY) {
+  if (network.name === 'testnet' && process.env.ETHERSCAN_API_KEY) {
     log('Verifying...');
     await verify(factory.address, deployArgs);
   }
