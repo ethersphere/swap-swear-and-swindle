@@ -6,6 +6,10 @@ Contracts for Swap, Swear and Swindle.
 
 The `master` branch only contains the `SimpleSwap` contract for now. Everything else (full `Swap`, `Swear` and `Swindle`) can be found in the `experimental` branch.
 
+## Quantum readiness
+
+See [docs/QUANTUM_READINESS.md](docs/QUANTUM_READINESS.md) for what a quantum computer breaks in these contracts, what is safe, and what must change.
+
 ## Tests
 
 This is a hardhat project using the truffle plugin (for tests as this used to be truffle-based). You can run tests using `yarn test`.
